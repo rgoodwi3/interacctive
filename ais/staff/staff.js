@@ -104,7 +104,15 @@
     DIR.bots.forEach(function (b) {
       var li = el("li"), btn = el("button", "sc-person");
       btn.type = "button"; btn.dataset.bot = b.id;
-      btn.appendChild(el("b", "", b.name)); btn.appendChild(el("span", "", b.title + (b.available ? "" : " · not available")));
+      // Illustrated avatar (decorative: the name and title are printed beside it). Files: ais/staff/<id>-120.png.
+      if (INTERVIEW.indexOf(b.id) >= 0) {
+        var img = el("img"); img.src = b.id + "-120.png"; img.alt = ""; img.width = 48; img.height = 48;
+        img.addEventListener("error", function () { img.remove(); });
+        btn.appendChild(img);
+      }
+      var txt = el("span", "sc-ptext");
+      txt.appendChild(el("b", "", b.name)); txt.appendChild(el("span", "", b.title + (b.available ? "" : " · not available")));
+      btn.appendChild(txt);
       btn.setAttribute("aria-label", "Interview " + b.name + ", " + b.title + (b.available ? "" : ", not available"));
       if (!b.available || !DIR.ready) btn.disabled = true;
       if (CUR && CUR.bot === b.id) btn.setAttribute("aria-current", "true");

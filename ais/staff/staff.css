@@ -23,7 +23,12 @@ label{font-weight:600}
 .sc-person[aria-current="true"],.sc-conv[aria-current="true"]{border-color:var(--brand);box-shadow:inset 4px 0 0 var(--brand)}
 .sc-person:disabled{opacity:.55;cursor:default}
 .sc-person b,.sc-conv b{display:block;font-weight:700}
-.sc-person span,.sc-conv span{display:block;font-size:13.5px;color:var(--muted)}
+.sc-person span span,.sc-conv span{display:block;font-size:13.5px;color:var(--muted)}
+/* Staff cards: avatar + name + title, laid out like Nora's HR card but in the brand colour */
+.sc-person{display:flex;gap:10px;align-items:center;border-left:6px solid var(--brand)}
+.sc-person img{width:48px;height:48px;border-radius:50%;flex:none;background:var(--sheet)}
+.sc-person .sc-ptext{display:block;min-width:0}
+.sc-person:disabled img{filter:grayscale(1)}
 .sc-usage{font-size:13.5px;color:var(--muted);margin:14px 0 8px}
 .sc-log{max-height:min(62vh,640px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px;margin-bottom:10px;border-bottom:1px solid var(--rule)}
 .sc-log:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
@@ -58,3 +63,4 @@ code{font-family:var(--f-num);font-size:.92em}
 .sc-hrcard b{display:block;font-weight:700}
 .sc-hrcard span span{display:block;font-size:13.5px;color:var(--muted)}
 .sc-hrcard .sc-hrgo{color:var(--brand);font-weight:700;text-decoration:underline}
+.sc-person[aria-current="true"]{background:var(--brand-soft)}
