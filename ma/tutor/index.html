@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ask Jillian: Tutoring · ACCT 1102</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../frame.css">
+<link rel="stylesheet" href="tutor.css">
+<!-- Sign-in and the staff-chat server function. Jillian's replies come only from the server. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous" defer></script>
+<!-- School name and colors from the class instructor's InterACCtive branding; default is University of New Haven -->
+<script src="/interacctive/brand.js"></script>
+</head>
+<body class="ignore-color-scheme">
+<a class="skip" href="#main">Skip to the tutoring desk</a>
+<header class="band1 sc-head">
+  <div class="wrap tu-headrow">
+    <img class="tu-avatar" id="avatar" src="jillian-dorr-240.png" alt="" width="88" height="88">
+    <div>
+      <div class="eyebrow">University of New Haven · ACCT 1102 · Introduction to Managerial Accounting</div>
+      <h1>Ask Jillian: Tutoring</h1>
+      <p class="tu-who"><b>Jillian D’Orr</b>, Senior Managerial Accountant, Problem Solvers Inc.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap sc-main" id="main" tabindex="-1">
+  <p class="tu-intro">Stuck on a managerial accounting topic? Jillian mentors Problem Solvers' junior managerial accountants. She helps by asking questions and giving hints, not answers: she won't work problems or check answers, even practice ones, because working it out yourself is what makes it last. Tell her what the problem asks, what you've tried and where you got stuck.</p>
+  <p class="tu-intro">Questions about due dates, late work, grading or other course policies are for <a href="../hr/" id="hrLink">Nora Feldman’s HR help desk</a>.</p>
+
+  <div class="sc-sim" role="note" aria-labelledby="simH">
+    <h2 id="simH">This is a simulation</h2>
+    <p>Jillian is an AI chatbot playing a fictional Problem Solvers employee. She can be wrong. Your textbook, your class notes and Professor Goodwin are the final word.</p>
+    <p data-public-quote>Jillian is optional. Use her to understand ideas, never to do graded work. Don't use her during the midterm or final exam, module quizzes, graded lab attempts, Primer checks or exit tickets. She is switched off during the midterm and final.</p>
+    <p>Your questions and Jillian's replies are saved to your class account, and Professor Goodwin can read them. Your questions go to an AI service (Anthropic) without your name or email, but anything you type goes with them.</p>
+    <p>Don't share health or personal details here. For those, contact Professor Goodwin or the University office named in the syllabus.</p>
+  </div>
+
+  <div class="tu-help" role="note" aria-labelledby="helpH">
+    <h2 id="helpH">Need help now?</h2>
+    <p>No one reads this chat as it happens. If you're in crisis, call Counseling &amp; Psychological Services (CAPS) at <a href="tel:+12039327333">203-932-7333</a>, including after hours; CAPS offers 24/7 crisis support. In an emergency, call University Police at <a href="tel:+12039327070">203-932-7070</a> or <a href="tel:911">911</a>.</p>
+  </div>
+
+  <div id="status" class="sc-status" role="status" aria-live="polite"></div>
+  <div id="alert" class="sc-alert" role="alert" hidden></div>
+
+  <section id="signin" class="panel sc-signin" aria-labelledby="signinH" hidden>
+    <div class="panel-h"><h2 id="signinH">Sign in</h2></div>
+    <div class="panel-b">
+      <form id="emailForm" novalidate>
+        <p>Use the email address you use for your InterACCtive course page. We'll email you a sign-in code.</p>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <button class="btn primary" type="submit">Email me a sign-in code</button>
+      </form>
+      <form id="codeForm" novalidate hidden>
+        <p id="codeSent"></p>
+        <label for="code">Code from the email</label>
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+        <button class="btn primary" type="submit">Sign in</button>
+        <button class="btn" type="button" id="otherEmail">Use a different email</button>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="sc-grid" hidden>
+    <section class="panel sc-dir" aria-labelledby="pastH">
+      <div class="panel-h"><h2 id="pastH">Your conversations</h2><span class="sub" id="who"></span></div>
+      <div class="panel-b">
+        <p class="sc-hint" id="pastNone">None yet.</p>
+        <ul class="sc-past" id="past" aria-labelledby="pastH"></ul>
+        <button class="btn small" type="button" id="restart">New conversation</button>
+        <p class="sc-usage" id="personaUsage" hidden></p>
+        <p class="sc-usage" id="usage"></p>
+        <button class="btn small" type="button" id="signout">Sign out</button>
+      </div>
+    </section>
+
+    <section class="panel sc-chat" aria-labelledby="chatH" id="chat">
+      <div class="panel-h"><h2 id="chatH" tabindex="-1">Ask Jillian a question</h2><span class="sub" id="chatSub"></span></div>
+      <div class="panel-b">
+        <div id="confirm" class="sc-confirm" role="group" aria-labelledby="confirmH" hidden>
+          <h3 id="confirmH" tabindex="-1"></h3>
+          <p id="confirmP"></p>
+          <div class="sc-actions">
+            <button class="btn primary" type="button" id="confirmYes">Start chat</button>
+            <button class="btn" type="button" id="confirmNo">Cancel</button>
+          </div>
+        </div>
+        <div id="starters" class="tu-starters">
+          <h3 class="sc-h3" id="startH">Ways to start</h3>
+          <p class="sc-hint" id="startHint">Choose one to ask it now, or type your own below.</p>
+          <ul class="tu-starter-list" id="starterList" aria-labelledby="startH">
+            <li><button class="btn" type="button" data-q="How do you help, and can you check my answers?">How do you help, and can you check my answers?</button></li>
+            <li><button class="btn" type="button" data-q="What's the difference between a product cost and a period cost?">What's the difference between a product cost and a period cost?</button></li>
+            <li><button class="btn" type="button" data-q="I'm stuck on break-even. Where do I start?">I'm stuck on break-even. Where do I start?</button></li>
+            <li><button class="btn" type="button" data-q="Can you quiz me on cost behavior?">Can you quiz me on cost behavior?</button></li>
+          </ul>
+          <ul class="tu-starter-list tu-more" id="faqList" aria-label="More saved answers" hidden></ul>
+        </div>
+        <div id="saved" class="tu-saved" hidden></div>
+        <div id="log" class="sc-log" role="log" aria-live="off" aria-labelledby="chatH" tabindex="0" hidden></div>
+        <div id="announce" class="sr" aria-live="polite" aria-atomic="true"></div>
+        <form id="ask" class="sc-ask">
+          <label for="msg">Your question or your thinking so far</label>
+          <textarea id="msg" rows="3" maxlength="600" aria-describedby="msgHelp msgCount"></textarea>
+          <div class="sc-askrow">
+            <span class="sc-hint" id="msgHelp">Enter sends. Shift+Enter starts a new line.</span>
+            <span class="sc-count" id="msgCount" aria-live="off"></span>
+          </div>
+          <div class="sc-actions">
+            <button class="btn primary" type="submit" id="send">Send</button>
+            <button class="btn" type="button" id="download" disabled>Download transcript</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <p class="sc-foot">Problem Solvers Inc. and its people are fictional. Its cases are adapted from the OpenStax textbook. The official syllabus in Canvas is the final word on every course policy.</p>
+</main>
+<script src="tutor.js"></script>
+</body>
+</html>

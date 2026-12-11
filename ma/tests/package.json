@@ -1,0 +1,12 @@
+{
+  "name": "interacctive-ma-tests",
+  "private": true,
+  "description": "jsdom tests for the ACCT 1102 ma/hr/ (HR help desk) and ma/tutor/ (tutoring desk) pages. Run: npm install && npm test",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^25.0.1"
+  }
+}
